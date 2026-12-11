@@ -2,6 +2,9 @@ import { revalidatePath } from 'next/cache';
 import { getSupabase } from '@/lib/db';
 import ScrollReveal from '@/components/ScrollReveal';
 
+export const dynamic = 'force-dynamic';
+
+
 interface Product {
   id: number;
   name: string;

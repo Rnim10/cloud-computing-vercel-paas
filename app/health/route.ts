@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getSupabase } from '@/lib/db';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     const supabase = getSupabase();
@@ -19,12 +21,13 @@ export async function GET() {
       },
       { status: 200 }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Gagal terhubung ke Supabase';
     return NextResponse.json(
       {
         status: 'error',
         database: 'disconnected',
-        message: error?.message || 'Gagal terhubung ke Supabase',
+        message,
       },
       { status: 500 }
     );

@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+}
